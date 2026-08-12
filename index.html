@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website របស់ខ្ញុំ</title>
+
+```
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        padding-top: 90px;
+        animation: fadeIn 1s ease-in;
+    }
+
+    nav {
+        background-color: darkblue;
+        padding: 15px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    h1 {
+        color: darkblue;
+        font-size: 40px;
+        animation: slideUp 1s ease-out;
+    }
+
+    h2 {
+        color: darkblue;
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 22px;
+    }
+
+    button {
+        background-color: blue;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    img {
+        width: 400px;
+        max-width: 90%;
+        border-radius: 20px;
+        transition: 0.3s;
+    }
+
+    img:hover {
+        transform: scale(1.05);
+    }
+
+    section {
+        margin-top: 100px;
+        padding: 20px;
+    }
+
+    form {
+        margin-top: 20px;
+    }
+
+    input,
+    textarea {
+        width: 300px;
+        max-width: 80%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        transform: scale(1.03);
+        box-shadow: 0 0 15px rgba(0, 0, 139, 0.4);
+    }
+
+    textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    form button {
+        background-color: darkblue;
+    }
+
+    /* About Card */
+    .about-card {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        transition: 0.4s;
+    }
+
+    .about-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-card h2 {
+        margin-top: 0;
+    }
+
+    /* Home Card */
+    .home-card {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: 0.4s;
+    }
+
+    .home-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Profile */
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        transition: 0.4s;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.1) rotate(3deg);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Footer */
+    footer {
+        margin-top: 100px;
+        padding: 30px;
+        background-color: darkblue;
+        color: white;
+    }
+
+    footer p {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    /* Social Buttons */
+    .social-buttons {
+        margin-top: 20px;
+    }
+
+    .social {
+        display: inline-block;
+        margin: 5px;
+        padding: 12px 20px;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .facebook {
+        background-color: #1877f2;
+    }
+
+    .telegram {
+        background-color: #229ed9;
+    }
+
+    .tiktok {
+        background-color: #111111;
+    }
+
+    .social:hover {
+    transform: translateY(-7px) scale(1.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+    /* Dark Mode */
+    .dark-mode {
+        background: #121212;
+        color: white;
+    }
+
+    .dark-mode h1,
+    .dark-mode h2 {
+        color: #66a6ff;
+    }
+
+    .dark-mode .about-card {
+        background-color: #222;
+        color: white;
+    }
+
+    .dark-mode .home-card {
+        background: #222;
+        color: white;
+    }
+
+    .dark-mode nav,
+    .dark-mode footer {
+        background-color: #000;
+    }
+
+    /* Welcome Popup */
+    .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    .popup-box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        width: 80%;
+        max-width: 450px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        animation: popupShow 0.5s ease-out;
+    }
+
+    .popup-box h2 {
+        color: darkblue;
+    }
+
+    .popup-box p {
+        font-size: 18px;
+    }
+
+    /* Scroll Animation */
+    .scroll-card {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: 0.8s ease;
+    }
+
+    .scroll-card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Mobile Menu Button */
+    .menu-btn {
+    display: block;
+}
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes popupShow {
+        from {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        body {
+            padding-top: 70px;
+        }
+
+        nav {
+            padding: 10px;
+        }
+
+        .menu-btn {
+            display: block;
+            margin: auto;
+            padding: 8px 15px;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        nav.menu-open .nav-links {
+            display: flex;
+        }
+
+        nav a {
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        #darkModeBtn {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        img {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        input,
+        textarea {
+            width: 80%;
+        }
+
+        .home-card {
+            padding: 25px 15px;
+        }
+
+        .popup-box {
+            padding: 25px;
+        }
+    }
+    #topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1500;
+    padding: 12px 18px;
+    border-radius: 50px;
+    background-color: darkblue;
+    color: white;
+}
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Welcome Popup -->
+<div id="welcomePopup" class="popup">
+    <div class="popup-box">
+        <h2>👋 សួស្ដីមិត្ត!</h2>
+        <p>សូមស្វាគមន៍មកកាន់ Website របស់ Yogiri ❤️</p>
+
+        <button onclick="closePopup()">ចូល Website 🚀</button>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links">
+        <a href="#home">ទំព័រដើម</a>
+        <a href="#about">អំពីខ្ញុំ</a>
+        <a href="#contact">ទំនាក់ទំនង</a>
+
+        <button id="darkModeBtn" onclick="toggleDarkMode()">
+            🌙 Dark Mode
+        </button>
+    </div>
+</nav>
+
+<!-- Home -->
+<section id="home">
+    <div class="home-card">
+
+        <h1>សួស្ដីមិត្ត! ខ្ញុំបាទ ឧត្ដម ហៅ Yogiri 👋</h1>
+
+        <p>នេះជា Website ដំបូងរបស់ខ្ញុំ។</p>
+        <p>អរគុណយ៉ាងច្រើនចំពោះការមកទស្សនា! ខ្ញុំស្រលាញ់អ្នកទាំងអស់គ្នា។ ❤️</p>
+
+        <img src="https://picsum.photos/400/250" alt="រូបភាពរបស់ខ្ញុំ">
+
+        <br><br>
+
+        <button onclick="alert('សួស្ដីមិត្ត! អរគុណដែលបានចូលមក Website របស់ខ្ញុំ ❤️')">
+            ចុចទីនេះ
+        </button>
+
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="scroll-card">
+    <div class="about-card">
+
+        <img class="profile-img"
+             src="https://i.pravatar.cc/200"
+             alt="រូប Profile">
+
+        <h2>អំពីខ្ញុំ 👋</h2>
+
+        <p>សួស្ដី! ខ្ញុំបាទ ឧត្ដម ហៅ Yogiri។</p>
+
+        <p>
+            ខ្ញុំកំពុងរៀនបង្កើត Website
+            និងចង់ក្លាយជាអ្នក Developer។
+            ចង់និយាយអញ្ចឹងហាស់ Bro។ 💻❤️
+        </p>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="scroll-card">
+
+    <h2>ទំនាក់ទំនង 📩</h2>
+
+    <form onsubmit="showMessage(event)">
+
+        <input type="text" placeholder="ឈ្មោះរបស់អ្នក">
+        <br><br>
+
+        <input type="email" placeholder="អ៊ីមែលរបស់អ្នក">
+        <br><br>
+
+        <textarea placeholder="សរសេរសាររបស់អ្នក"></textarea>
+        <br><br>
+
+        <button type="submit">ផ្ញើសារ</button>
+
+    </form>
+
+</section>
+
+<!-- Footer -->
+<button id="topBtn" onclick="goTop()">⬆️ ទៅលើ</button>
+<footer>
+
+    <p>© 2026 ឧត្ដម (Yogiri) — Website របស់ខ្ញុំ ❤️</p>
+
+    <div class="social-buttons">
+        <a href="https://www.facebook.com/share/1CEXHNA8bB/" class="social facebook" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+
+<a href="https://t.me/yogiritk" class="social telegram" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+
+<a href="https://tiktok.com/@yogiri022" class="social tiktok" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
+
+    </div>
+
+</footer>
+
+<script>
+    // Contact Form
+    function showMessage(event) {
+        event.preventDefault();
+        alert("សាររបស់អ្នកបានផ្ញើជោគជ័យ! ❤️");
+    }
+
+    // Dark Mode
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+
+        const button = document.getElementById("darkModeBtn");
+
+        if (document.body.classList.contains("dark-mode")) {
+            button.textContent = "☀️ Light Mode";
+            localStorage.setItem("darkMode", "on");
+        } else {
+            button.textContent = "🌙 Dark Mode";
+            localStorage.setItem("darkMode", "off");
+        }
+    }
+
+    if (localStorage.getItem("darkMode") === "on") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("darkModeBtn").textContent = "☀️ Light Mode";
+    }
+
+    // Welcome Popup
+    function closePopup() {
+        document.getElementById("welcomePopup").style.display = "none";
+        localStorage.setItem("welcomeShown", "yes");
+    }
+
+    if (localStorage.getItem("welcomeShown") === "yes") {
+        document.getElementById("welcomePopup").style.display = "none";
+    }
+
+    // Scroll Animation
+    const scrollCards = document.querySelectorAll(".scroll-card");
+
+    function checkScroll() {
+        scrollCards.forEach(function(card) {
+            const position = card.getBoundingClientRect().top;
+            const screenHeight = window.innerHeight;
+
+            if (position < screenHeight - 100) {
+                card.classList.add("show");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", checkScroll);
+    checkScroll();
+
+    // Mobile Menu
+    function toggleMenu() {
+    document.querySelector("nav").classList.toggle("menu-open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.querySelector("nav").classList.remove("menu-open");
+    });
+});
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+});
+
+function goTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+```
+
+</body>
+</html>
